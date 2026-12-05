@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional campus networking case study by Vignesh Murugesan, covering multi-vendor switching, automation, and fault isolation.">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Campus Network Lab — Vignesh Murugesan</title>
+  <link rel="stylesheet" href="apple.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="apple-projects.css">
+  <script src="projects.js" defer></script>
+  <script src="apple-motion.js" defer></script>
+</head>
+<body id="top">
+  <a class="apple-skip" href="#main-content">Skip to content</a>
+  <header class="apple-header">
+    <div class="container apple-header__inner">
+      <a class="apple-brand" href="index.html" aria-label="Vignesh Murugesan, portfolio home"><span class="apple-brand__monogram" aria-hidden="true">VM</span><span class="apple-brand__name">Vignesh Murugesan</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#projects">Projects</a>
+        <a href="apple-campus.html" aria-current="page">Campus lab</a>
+        <a href="index.html#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="campus-intro" aria-labelledby="campus-title">
+      <div class="container campus-intro__grid">
+        <div class="campus-intro__copy">
+          <p class="campus-kicker">Illustrative case study</p>
+          <h1 id="campus-title">Campus network lab.</h1>
+          <p>Cisco Catalyst and Ruckus ICX access switches connect to Aruba CX distribution. Explore how Ansible and AWX support change checks, then trace a VLAN outage against a working branch.</p>
+          <a class="campus-action" href="#topology">Explore the topology <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="campus-intro__image" src="campus-switches.jpg" alt="Studio illustration of three unbranded network switches" width="1672" height="941" fetchpriority="high">
+      </div>
+    </section>
+    <section class="campus-section" id="topology" aria-labelledby="campus-topology-title">
+      <div class="container">
+        <div class="campus-section__intro network-projects__intro">
+          <h2 id="campus-topology-title">Explore the topology.</h2>
+          <p>Atlas connects two access branches. Beacon runs validation jobs on the management path. Select any device to see its role and the checks you’d run there.</p>
+        </div>
+    <div class="topology">
+      <div class="topology__header">
+        <h3>Campus network lab</h3>
+        <p>Select a device to explore its role.</p>
+      </div>
+      <div class="topology__body">
+        <div class="topology__map" role="group" aria-label="Campus topology devices" aria-description="Beacon is the AWX controller. Atlas is the Aruba CX distribution switch with uplinks to Relay, a Ruckus ICX switch, and Probe, a Cisco Catalyst switch.">
+          <div class="topology__tier">
+            <button class="topology__node" type="button" data-device="beacon" aria-controls="topology-detail" aria-pressed="false">
+              <span class="topology__kind">Automation</span><span class="topology__name">Beacon</span><span class="topology__product">AWX controller</span>
+            </button>
+          </div>
+          <div class="topology__connector topology__connector--management" aria-hidden="true"></div>
+          <div class="topology__tier">
+            <button class="topology__node" type="button" data-device="atlas" aria-controls="topology-detail" aria-pressed="true">
+              <span class="topology__kind">Distribution</span><span class="topology__name">Atlas</span><span class="topology__product">Aruba CX switch</span>
+            </button>
+          </div>
+          <div class="topology__connector topology__connector--branch" aria-hidden="true"><span></span></div>
+          <div class="topology__tier topology__tier--access">
+            <button class="topology__node" type="button" data-device="relay" aria-controls="topology-detail" aria-pressed="false">
+              <span class="topology__kind">Access</span><span class="topology__name">Relay</span><span class="topology__product">Ruckus ICX switch</span>
+            </button>
+            <button class="topology__node" type="button" data-device="cisco-probe" aria-controls="topology-detail" aria-pressed="false">
+              <span class="topology__kind">Access</span><span class="topology__name">Probe</span><span class="topology__product">Cisco Catalyst switch</span>
+            </button>
+          </div>
+        </div>
+        <div class="topology__detail" id="topology-detail" aria-live="polite" aria-atomic="true">
+          <p class="network-projects__label" data-topology-role>Distribution</p>
+          <h4 data-topology-name>Atlas</h4>
+          <p data-topology-description>Aggregates the access switches. Compare allowed VLANs and link aggregation state across both ends before testing reachability between segments.</p>
+        </div>
+      </div>
+      <div class="topology__legend"><span>Switch uplink</span><span>Logical management path</span></div>
+    </div>
+      </div>
+    </section>
+    <section class="campus-section campus-section--white" aria-labelledby="campus-runbook-title">
+      <div class="container">
+        <div class="campus-section__intro">
+          <h2 id="campus-runbook-title">Trace the outage.</h2>
+          <p>In this scenario, staff devices on the Ruckus access branch lose connectivity after an uplink change. Clients on the Cisco branch can still reach their gateway.</p>
+        </div>
+        <ol class="campus-runbook">
+          <li><h3>Confirm the scope</h3><p>Check link, staff VLAN membership and gateway reachability on Relay. Run the same checks on a working client connected to Cisco Probe to see whether the fault is isolated to one branch.</p></li>
+          <li><h3>Follow the uplink</h3><p>Compare the expected VLAN membership, trunk tagging, LACP state and spanning-tree forwarding on Relay and Atlas. Check where the client MAC appears to narrow down the break.</p></li>
+          <li><h3>Validate the recovery</h3><p>Use Beacon to compare read-only pre- and post-change checks. Confirm that staff connectivity is restored and guest traffic remains isolated. Record the evidence and any follow-up changes.</p></li>
+        </ol>
+        <a class="campus-back" href="index.html#projects">← Back to all projects</a>
+      </div>
+    </section>
+  </main>
+  <footer class="apple-footer">
+    <div class="container apple-footer__inner">
+      <span>Vignesh Murugesan · Network Engineer</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

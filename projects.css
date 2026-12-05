@@ -1,0 +1,210 @@
+.network-projects {
+  background: #f4f1eb;
+  color: #101010;
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.network-projects__intro { margin-bottom: 2.5rem; }
+
+.network-projects__label,
+.network-card__tag,
+.topology__kind,
+.topology__product,
+.topology__legend {
+  font-family: var(--mono, monospace);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.network-projects__intro .network-projects__label::before {
+  display: inline-block;
+  width: .85em;
+  height: .85em;
+  margin-right: .65em;
+  background: #ff3e9d;
+  border: 1px solid #101010;
+  content: "";
+}
+
+.network-projects__intro h2 {
+  margin: .25em 0 .15em;
+  font-family: var(--display, sans-serif);
+  font-size: clamp(2.7rem, 7.25vw, 6rem);
+  line-height: .96;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+
+.network-projects__intro h2 span { color: #a81e60; }
+.network-projects__intro > p:last-child { margin: .85rem 0 0; }
+
+.topology {
+  background: #101010;
+  color: #f4f1eb;
+  border: 1px solid #101010;
+  box-shadow: 5px 5px 0 #ff3e9d;
+}
+
+.topology__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem 1rem;
+  padding: 1rem clamp(1rem, 3vw, 1.85rem);
+  border-bottom: 1px solid #444;
+}
+
+.topology__header h3,
+.topology__header p { margin: 0; }
+.topology__header h3 { font-family: var(--display, sans-serif); }
+.topology__header p { color: #dbd7d0; font-size: .92rem; }
+
+.topology__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+
+.topology__map {
+  --map-line: #aaa29e;
+  display: grid;
+  justify-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  background-image: radial-gradient(#414141 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.topology__tier {
+  display: grid;
+  width: min(100%, 25rem);
+  justify-items: center;
+}
+
+.topology__tier--access {
+  gap: clamp(.5rem, 2vw, 1.5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.topology__node {
+  position: relative;
+  display: grid;
+  gap: .2rem;
+  width: min(100%, 10rem);
+  padding: .55rem .45rem;
+  background: #242424;
+  color: #f4f1eb;
+  border: 1px solid #aaa29e;
+  border-radius: 0;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.topology__node:hover { border-color: #ff3e9d; }
+.topology__node[aria-pressed="true"] { background: #ff3e9d; color: #101010; border-color: #ff3e9d; }
+.topology__node[aria-pressed="true"]::after {
+  position: absolute;
+  top: .35rem;
+  right: .45rem;
+  width: .52rem;
+  height: .32rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  content: "";
+}
+.topology__node:focus-visible { outline: 2px solid #f4f1eb; outline-offset: 3px; }
+.topology__name { font-family: var(--display, sans-serif); font-size: 1.27rem; font-weight: 800; }
+.topology__kind, .topology__product { font-size: .69rem; letter-spacing: .025em; }
+.topology__kind { color: #ff91c6; }
+.topology__node[aria-pressed="true"] .topology__kind { color: #101010; }
+
+.topology__connector--management {
+  height: 1.25rem;
+  border-left: 1px dashed var(--map-line);
+}
+
+.topology__connector--branch {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  justify-items: center;
+  width: min(100%, 25rem);
+  height: 1.75rem;
+}
+
+.topology__connector--branch::before {
+  border-left: 1px solid var(--map-line);
+  content: "";
+}
+
+.topology__connector--branch span {
+  width: calc(50% + clamp(.5rem, 2vw, 1.5rem) / 2);
+  border: 1px solid var(--map-line);
+  border-bottom: 0;
+}
+
+.topology__detail {
+  align-content: center;
+  min-height: 12rem;
+  padding: clamp(1rem, 3.25vw, 2rem);
+  background: #191919;
+  border-left: 1px solid #444;
+}
+
+.topology__detail .network-projects__label { margin: 0; color: #ff91c6; }
+.topology__detail h4 {
+  margin: .25em 0 .4em;
+  font-family: var(--display, sans-serif);
+  font-size: clamp(1.8rem, 4vw, 2.9rem);
+  line-height: 1;
+}
+.topology__detail p:last-child { margin: 0; line-height: 1.55; }
+
+.topology__legend {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: .6rem;
+  padding: .8rem clamp(1rem, 3vw, 1.85rem);
+  border-top: 1px solid #444;
+}
+
+.topology__legend span::before {
+  display: inline-block;
+  width: 1.2rem;
+  margin: 0 .5rem .2em 0;
+  border-top: 1px solid #aaa29e;
+  content: "";
+}
+
+.topology__legend span:nth-child(2)::before { border-top-style: dashed; }
+
+.network-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.network-card {
+  padding: clamp(1rem, 2.5vw, 1.55rem);
+  border: 1px solid #101010;
+  border-top: 4px solid #101010;
+}
+
+.network-card__tag { margin: 0; color: #8e1b53; }
+.network-card h3 {
+  margin: .35em 0 .4em;
+  font-family: var(--display, sans-serif);
+  font-size: clamp(1.45rem, 2.65vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.network-card p:last-child { margin: 0; line-height: 1.55; }
+
+@media (max-width: 700px) {
+  .topology__body, .network-cards { grid-template-columns: minmax(0, 1fr); }
+  .topology__detail { border-top: 1px solid #444; border-left: 0; }
+}

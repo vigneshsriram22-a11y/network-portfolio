@@ -1,0 +1,166 @@
+.network-projects, .campus-section {
+  --projects-ink: #1d1d1f;
+  --projects-muted: #51555e;
+  --projects-blue: #005bbd;
+  --projects-line: #dfe4ec;
+  --projects-type: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+.network-projects {
+  background: #f5f5f7;
+  color: var(--projects-ink);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.network-projects__intro {
+  max-width: 44rem;
+  margin: 0 0 clamp(1.75rem, 4vw, 2.8rem);
+}
+
+.network-projects__label,
+.network-card__tag,
+.topology__kind,
+.topology__product,
+.topology__legend {
+  font-family: var(--projects-type);
+  font-size: .8125rem;
+  font-weight: 650;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+.network-projects__intro .network-projects__label {
+  margin: 0;
+  color: var(--projects-blue);
+  font-size: .9375rem;
+}
+
+.network-projects__intro .network-projects__label::before { content: none; }
+
+.network-projects__intro h2 {
+  margin: .24em 0 .25em;
+  font: 700 clamp(2.4rem, 6vw, 4.75rem)/1.02 var(--projects-type);
+  letter-spacing: -.061em;
+  text-transform: none;
+}
+
+.network-projects__intro h2 span { color: inherit; }
+.network-projects__intro > p:last-child { color: var(--projects-muted); font-size: clamp(1.02rem, 2vw, 1.2rem); }
+
+.topology {
+  overflow: hidden;
+  background: #fff;
+  color: var(--projects-ink);
+  border: 1px solid var(--projects-line);
+  border-radius: clamp(1.1rem, 3vw, 1.65rem);
+  box-shadow: 0 16px 48px #283b5d13, 0 2px 8px #283b5d08;
+}
+
+.topology__header {
+  align-items: baseline;
+  padding: clamp(1.05rem, 3vw, 1.55rem) clamp(1rem, 3.4vw, 2rem);
+  border-bottom-color: var(--projects-line);
+}
+
+.topology__header h3 { font: 680 clamp(1.1rem, 2vw, 1.35rem)/1.2 var(--projects-type); letter-spacing: -.025em; }
+.topology__header p { color: var(--projects-muted); }
+
+.topology__map {
+  --map-line: #778397;
+  background: radial-gradient(#a8b5ca63 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(140deg, #f8faff, #eef3fb);
+  padding-block: clamp(1.4rem, 5vw, 2.65rem);
+}
+
+.topology__node {
+  padding: .64rem .43rem;
+  background: #fff;
+  color: var(--projects-ink);
+  border: 1px solid #a8b5ca;
+  border-radius: .85rem;
+  box-shadow: 0 3px 8px #28456d14;
+}
+
+.topology__node:hover { border-color: var(--projects-blue); background: #f2f7ff; }
+.topology__node:focus-visible { outline: 2px solid var(--projects-blue); outline-offset: 3px; }
+
+.topology__node[aria-pressed="true"] {
+  background: #e6f1ff;
+  color: #073c77;
+  border-color: var(--projects-blue);
+  box-shadow: 0 0 0 1px var(--projects-blue), 0 4px 10px #204a7c18;
+}
+
+.topology__node[aria-pressed="true"]::after { top: .55rem; right: .6rem; }
+.topology__name { font: 720 1.16rem/1.15 var(--projects-type); letter-spacing: -.028em; }
+.topology__kind, .topology__node[aria-pressed="true"] .topology__kind { color: var(--projects-blue); }
+.topology__product { color: var(--projects-muted); font-size: .75rem; }
+
+.topology__detail { background: #fff; border-color: var(--projects-line); }
+.topology__detail .network-projects__label { color: var(--projects-blue); }
+.topology__detail h4 { font-family: var(--projects-type); font-weight: 720; letter-spacing: -.055em; }
+.topology__detail p:last-child { color: var(--projects-muted); }
+
+.topology__legend { color: var(--projects-muted); border-top-color: var(--projects-line); }
+.topology__legend span::before { border-top-color: #778397; }
+
+.network-cards {
+  gap: clamp(.9rem, 2vw, 1.4rem);
+  margin-top: clamp(1rem, 3vw, 1.65rem);
+}
+
+.network-card {
+  padding: clamp(1.2rem, 3.3vw, 2rem);
+  background: #fff;
+  border: 1px solid var(--projects-line);
+  border-radius: clamp(1.1rem, 3vw, 1.55rem);
+  box-shadow: 0 4px 14px #283b5d09;
+}
+
+.network-card__tag { color: var(--projects-blue); }
+.network-card h3 { font-family: var(--projects-type); font-weight: 690; line-height: 1.13; letter-spacing: -.044em; }
+.network-card p:last-child { color: var(--projects-muted); }
+
+.campus-feature, .campus-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+}
+.campus-feature { gap: clamp(1.35rem, 4vw, 3rem); padding: clamp(1.35rem, 4vw, 2.5rem); border-radius: 1.65rem; border: 1px solid #dfe4ec; background: #fff; }
+.campus-feature h3 { margin: 0; font-size: clamp(1.85rem, 4vw, 3.35rem); line-height: 1.03; letter-spacing: -.055em; }
+.campus-feature__copy > p:not(.campus-kicker), .campus-intro__copy > p:not(.campus-kicker), .campus-section__intro p, .campus-runbook p { color: var(--muted); }
+.campus-feature__image, .campus-intro__image { display: block; width: 100%; height: auto; border-radius: clamp(.85rem, 2.2vw, 1.4rem); }
+.campus-feature + .network-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.campus-kicker { color: var(--blue); font-size: .875rem; font-weight: 680; margin: 0 0 .75rem; }
+.campus-action { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; border-radius: 99px; padding: .55rem 1rem; color: #fff; background: var(--blue); text-decoration: none; font-size: .9rem; font-weight: 650; }
+.campus-action:hover { color: #fff; background: #00488f; }
+.apple-header nav a[aria-current="page"] { color: var(--blue); font-weight: 700; }
+.campus-intro { background: #fff; padding-block: clamp(2.5rem, 7vw, 6rem); }
+.campus-intro__grid { gap: clamp(1.75rem, 6vw, 4.25rem); }
+.campus-intro h1 { margin: 0; font-size: clamp(2.75rem, 6vw, 5.25rem); line-height: .99; letter-spacing: -.065em; }
+.campus-intro__copy > p:not(.campus-kicker) { max-width: 37ch; margin-block: 1rem 1.4rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+.campus-section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.campus-section--white { background: #fff; }
+.campus-section__intro { max-width: 45rem; margin-bottom: 1.8rem; }
+.campus-section__intro h2 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.06em; }
+.campus-section__intro p { max-width: 58ch; }
+.campus-runbook { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2.2rem; padding-inline-start: 1.35rem; }
+.campus-runbook li { padding: 1rem 0 .25rem .4rem; border-top: 1px solid #dfe4ec; }
+.campus-runbook li::marker { color: var(--blue); font-weight: 730; }
+.campus-runbook h3 { margin: 0; font-size: 1.2rem; letter-spacing: -.024em; }
+.campus-runbook p { margin: .55rem 0 0; }
+.campus-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; }
+
+@media (max-width: 700px) {
+  .campus-feature, .campus-intro__grid, .campus-feature + .network-cards, .campus-runbook { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topology__node {
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+}
+
+@media (max-width: 420px) {
+  .topology__map { padding-inline: .7rem; }
+  .topology__node { min-height: 4.45rem; }
+}
